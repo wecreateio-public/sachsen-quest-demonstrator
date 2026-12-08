@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "trailingComma": "es5",
+  "tabWidth": 2,
+  "semi": true,
+  "singleQuote": true,
+  "printWidth": 110,
+  "sortPackageJson": false,
+  "sortImports": {
+    "groups": ["builtin", "external", "internal", ["sibling", "parent"], "index", "unknown"]
+  },
+  "ignorePatterns": [
+    "/scripts/",
+    "/e2e/a11y.ts",
+    "/public/",
+    "/test-results/",
+    "/playwright-report/",
+    "/coverage/",
+    "/.angular/",
+    "/.vitest-attachments/",
+    "/.vitest/"
+  ]
+}

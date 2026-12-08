@@ -1,0 +1,49 @@
+{
+  "name": "sachsen-quest",
+  "private": true,
+  "license": "EUPL-1.2",
+  "scripts": {
+    "start": "ng serve --port 4400",
+    "prebuild": "ng test --watch=false --include src/content/validate.spec.ts",
+    "build": "ng build",
+    "test": "ng test --watch=false",
+    "test:coverage": "ng test --watch=false --coverage",
+    "test:components": "ng run web:test-browser",
+    "e2e:smoke": "playwright test --grep @smoke --grep-invert @quarantine",
+    "e2e:full": "playwright test --grep-invert @quarantine",
+    "e2e:prod": "playwright test --config playwright.prod.config.ts",
+    "e2e:quarantine": "playwright test --grep @quarantine",
+    "lint": "pnpm test:linting && pnpm test:formatting",
+    "test:linting": "oxlint --deny-warnings",
+    "test:formatting": "oxfmt --check",
+    "fix:linting": "oxlint --fix",
+    "fix:formatting": "oxfmt && pnpm fix:linting"
+  },
+  "dependencies": {
+    "@angular/common": "^22.2.3",
+    "@angular/compiler": "^22.2.3",
+    "@angular/core": "^22.2.3",
+    "@angular/platform-browser": "^22.2.3",
+    "@angular/service-worker": "^22.2.3",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.2.3",
+    "@angular/cli": "^22.2.3",
+    "@angular/compiler-cli": "^22.2.3",
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.64.1",
+    "@vitest/browser-playwright": "~5.0.5",
+    "@vitest/coverage-v8": "~5.0.5",
+    "axe-core": "^4.14.0",
+    "jsdom": "^30.1.3",
+    "oxfmt": "^0.74.0",
+    "oxlint": "^1.89.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.0.5"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=26"
+  }
+}
